@@ -1,0 +1,70 @@
+<UserControl x:Class="customVPN.Views.DashboardView"
+             xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+             xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+             mc:Ignorable="d">
+    <Border Background="Transparent" Padding="8">
+        <StackPanel>
+            <TextBlock Text="Dashboard" Style="{DynamicResource HeaderText}" />
+
+            <!-- Status Indicator -->
+            <StackPanel Orientation="Horizontal" VerticalAlignment="Center" Margin="0,8">
+                <TextBlock Text="Status:" FontWeight="Bold" Margin="0,0,8,0" />
+                
+                <!-- Connected -->
+                <StackPanel Orientation="Horizontal" Visibility="{Binding IsConnected, Converter={StaticResource BoolToVisibilityConverter}}">
+                    <Ellipse Width="12" Height="12" Fill="LimeGreen" Margin="0,0,8,0" />
+                    <TextBlock Text="Connected" VerticalAlignment="Center" />
+                </StackPanel>
+
+                <!-- Connecting (with spinner) -->
+                <StackPanel Orientation="Horizontal" Visibility="{Binding IsConnecting, Converter={StaticResource BoolToVisibilityConverter}}">
+                    <TextBlock Text="?" FontSize="14" Foreground="Blue" Margin="0,0,8,0" />
+                    <TextBlock Text="Connecting..." VerticalAlignment="Center" Foreground="Blue" />
+                </StackPanel>
+
+                <!-- Reconnecting (with spinner) -->
+                <StackPanel Orientation="Horizontal" Visibility="{Binding IsReconnecting, Converter={StaticResource BoolToVisibilityConverter}}">
+                    <TextBlock Text="?" FontSize="14" Foreground="Orange" Margin="0,0,8,0" />
+                    <TextBlock Text="Reconnecting..." VerticalAlignment="Center" Foreground="Orange" />
+                </StackPanel>
+
+                <!-- Disconnected -->
+                <StackPanel Orientation="Horizontal" Visibility="{Binding IsConnected, Converter={StaticResource InverseBoolToVisibilityConverter}}">
+                    <Ellipse Width="12" Height="12" Fill="Crimson" Margin="0,0,8,0" />
+                    <TextBlock Text="Disconnected" VerticalAlignment="Center" />
+                </StackPanel>
+            </StackPanel>
+
+            <!-- Action Buttons -->
+            <StackPanel Orientation="Horizontal" Margin="0,8">
+                <Button Content="Start VPN" Command="{Binding StartVpnCommand}" Width="120" Height="36" Margin="0,0,8,0" />
+                <Button Content="Stop VPN" Command="{Binding StopVpnCommand}" Width="120" Height="36" />
+                <Button Content="Import .ovpn" Command="{Binding ImportConfigCommand}" Width="120" Height="36" Margin="8,0,0,0" />
+                <Button Content="Refresh" Command="{Binding RefreshConfigsCommand}" Width="80" Height="36" Margin="8,0,0,0" />
+            </StackPanel>
+
+            <!-- Speed Display -->
+            <StackPanel Orientation="Horizontal" Margin="0,12">
+                <StackPanel>
+                    <TextBlock Text="Upload" FontWeight="Bold" />
+                    <TextBlock Text="{Binding UploadBps}" />
+                </StackPanel>
+                <StackPanel Margin="24,0,0,0">
+                    <TextBlock Text="Download" FontWeight="Bold" />
+                    <TextBlock Text="{Binding DownloadBps}" />
+                </StackPanel>
+            </StackPanel>
+
+            <!-- Available Configs -->
+            <StackPanel Margin="0,12">
+                <TextBlock Text="Available Configs:" FontWeight="Bold" />
+                <ListBox ItemsSource="{Binding Configs}" SelectedItem="{Binding SelectedConfig}" DisplayMemberPath="Name" Height="160" />
+            </StackPanel>
+
+            <!-- Status Message -->
+            <TextBlock Text="{Binding StatusMessage}" Foreground="Gray" Margin="0,8,0,0" />
+        </StackPanel>
+    </Border>
+</UserControl>
